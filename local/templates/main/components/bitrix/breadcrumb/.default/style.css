@@ -21,15 +21,9 @@
     color: #99999932;
 }
 @media screen and (max-width: 1024px) {
-    .breadcrumbs{
+    .breadcrumbs {
         margin: 8px 0 24px;
         flex-wrap: wrap;
-    }
-
-    .breadcrumbs>a,
-    .breadcrumbs .separet,
-    .breadcrumbs>span{
-        display: none;
     }
 
     .breadcrumbs>span:last-child{

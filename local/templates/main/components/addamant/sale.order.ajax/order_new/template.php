@@ -376,7 +376,16 @@ if (strlen($request->get('ORDER_ID')) > 0) {
 						<div class="bx-soa-section-content container-fluid"></div>
 					</div>
 
+                    <!--	REGION BLOCK	-->
+                    <div id="bx-soa-region" data-visited="false" class="bx-soa-section bx-active">
+                        <div class="bx-soa-section-title-container">
+                            <div class="bx-soa-section-title major-title-pages">
+                                <span class="bx-soa-section-title-count"></span><?= Loc::getMessage('SOA_ADRESS'); ?>
+                            </div>
 
+                        </div>
+                        <div class="bx-soa-section-content"></div>
+                    </div>
 
 					<!--	DELIVERY BLOCK	-->
 					<div id="bx-soa-delivery" data-visited="false" class="bx-soa-section bx-active" <?= ($hideDelivery ? 'style="display:none"' : '') ?>>
@@ -391,16 +400,7 @@ if (strlen($request->get('ORDER_ID')) > 0) {
 
 					<div class="bx-soa-cart-total-delivery-info sidebar"></div>
 
-					<!--	REGION BLOCK	-->
-					<div id="bx-soa-region" data-visited="false" class="bx-soa-section bx-active">
-						<div class="bx-soa-section-title-container">
-							<div class="bx-soa-section-title major-title-pages">
-								<span class="bx-soa-section-title-count"></span><?= Loc::getMessage('SOA_ADRESS'); ?>
-							</div>
-							
-						</div>
-						<div class="bx-soa-section-content"></div>
-					</div>
+					
 
 					<!--	PAY SYSTEMS BLOCK	-->
 					<div id="bx-soa-paysystem" data-visited="false" class="bx-soa-section bx-active">

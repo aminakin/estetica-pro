@@ -26,6 +26,12 @@
 	text-align: center;
 }
 
+.course-date {
+	margin: 8px 0;
+	font-size: 18px;
+	line-height: 20px;
+}
+
 .type-course {
 	font-size: 18px;
 	line-height: 20px;

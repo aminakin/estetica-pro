@@ -10,6 +10,9 @@
 /** @var string $templateFolder */
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
+
+use Bitrix\Main\Type\Date;
+
 $this->setFrameMode(true);
 ?>
 <div class="courses-full-list">
@@ -29,28 +32,32 @@ $this->setFrameMode(true);
             <? endif; ?>
             <div class="course-date">
                 <?
-                //$count = 0;
-                foreach ($arItem['PROPERTIES']['PERIOD_DATE']['DESCRIPTION'] as $key => $item) {
-                    if (preg_match('/(\d{2}\.\d{2}\.\d{4})/', $item, $matches)) {
-                        $date[] = ' - ' . $matches[1];
-                    }
-                }
+                if ($arItem['PROPERTIES']['PERIOD_DATE']['VALUE']) {
+                    foreach ($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'] as $key => $value) {
+                        $start = $value;
+                        $finish = '';
+                        $date = '';
+                        $finishRaw = $arItem['PROPERTIES']['PERIOD_DATE']['DESCRIPTION'][$key];
 
-                foreach ($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'] as $key => $value) {
-                    $currentDate = strtotime($value);
-                    $now = time();
-                    //$nextDate = isset($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'][$key + 1]) ? strtotime($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'][$key + 1]) : null;
-                    if ($currentDate <= $now) {
-                        continue;
-                    } else {
-                        //$count++;
-                        //if ($count == 1) {
-                        echo date('d.m.Y', $currentDate) . $date[$key] . "\n <br>";
-                        //}
+                        if (preg_match('/\d{2}\.\d{2}\.\d{2}/', $finishRaw, $matches)) {
+                            $finish = $matches[0];
+                        }
+
+                        if ($start) {
+                            $dateObj = new Date($start, 'd.m.y');
+                            $date = $dateObj->format('d.m.Y');
+                        }
+                        
+                        if ($finish) {
+                            $dateObj = new Date($finish, 'd.m.y');
+                            $date .= ' - ' . $dateObj->format('d.m.Y');
+                        }
+
+                        if ($date) {
+                            echo $date . "\n <br>";
+                        }
                     }
                 }
-                
-                unset($date);
                 ?>
             </div>
             <? if ($arItem['PROPERTIES']['PRICE']['VALUE']): ?>

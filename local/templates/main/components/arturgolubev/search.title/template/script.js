@@ -10,10 +10,10 @@ function JCTitleSearchAG(arParams)
 	};
 	if(arParams.WAIT_IMAGE)
 		this.arParams.WAIT_IMAGE = arParams.WAIT_IMAGE;
-	
+
 	if(arParams.PRELODER_ID)
 		this.arParams.PRELODER_ID = arParams.PRELODER_ID;
-	
+
 	if(arParams.MIN_QUERY_LEN <= 0)
 		arParams.MIN_QUERY_LEN = 1;
 
@@ -22,7 +22,7 @@ function JCTitleSearchAG(arParams)
 
 	this.startText = '';
 	this.running = false;
-	
+
 	this.currentRow = -1;
 	this.RESULT = null;
 	this.CONTAINER = null;
@@ -196,7 +196,7 @@ function JCTitleSearchAG(arParams)
 			setTimeout(_this.onTimeout, 500);
 		});
 	};
-	
+
 	this.onChange = function(callback)
 	{
 		if (_this.running)
@@ -221,14 +221,14 @@ function JCTitleSearchAG(arParams)
 						_this.WAIT.style.left = (pos.right - height + 2) + 'px';
 						_this.WAIT.style.display = 'block';
 					}
-					
+
 					if(_this.arParams.PRELODER_ID)
 					{
 						BX.show(BX(_this.arParams.PRELODER_ID));
 					}
-					
+
 					// console.log('ajax call ' + _this.INPUT.value);
-					
+
 					BX.ajax.post(
 						_this.arParams.AJAX_PAGE,
 						{
@@ -245,17 +245,17 @@ function JCTitleSearchAG(arParams)
 							_this.EnableMouseEvents();
 							if(_this.WAIT)
 								_this.WAIT.style.display = 'none';
-							
+
 							if(_this.arParams.PRELODER_ID)
 							{
 								BX.hide(BX(_this.arParams.PRELODER_ID));
 							}
-							
-							
+
+
 							if (!!callback)
 								callback();
 							_this.running = false;
-							
+
 							if(_this.INPUT.value != _this.oldValue)
 							{
 								_this.onChange();
@@ -425,7 +425,7 @@ function JCTitleSearchAG(arParams)
 		if(BX.type.isElementNode(fixedParent)){
 			BX.bind(window, 'scroll', BX.throttle(this.onScroll, 100, this));
 		} */
-		
+
 		BX.bind(window, 'scroll', BX.throttle(this.onScroll, 100, this));
 		BX.bind(window, 'resize', BX.throttle(this.onScroll, 100, this));
 
@@ -443,22 +443,22 @@ function JCTitleSearchAG(arParams)
 				searchInput.value = "";
 			});
 		}
-		
+
 	};
 	BX.ready(function (){
 		_this.Init(arParams);
 
-		let box = document.getElementById('smart-title-search-input');
-		let prevVal = "";
-
-		box.addEventListener('beforeinput', (e) => { 
-		  prevVal = box.value;
-		});
-
-		box.addEventListener('input', (e) => { 
-		  if (!/^(|[a-zA-Zа-яА-Я0-9][a-zA-Zа-яА-Я0-9\s]*)$/.test(box.value)) {
-		    box.value = prevVal;
-		  }
-		});
+		// let box = document.getElementById('smart-title-search-input');
+		// let prevVal = "";
+		//
+		// box.addEventListener('beforeinput', (e) => {
+		//   prevVal = box.value;
+		// });
+		//
+		// box.addEventListener('input', (e) => {
+		//   if (!/^(|[a-zA-Zа-яА-Я0-9][a-zA-Zа-яА-Я0-9\s]*)$/.test(box.value)) {
+		//     box.value = prevVal;
+		//   }
+		// });
 	});
 }

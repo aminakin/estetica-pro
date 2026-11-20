@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetTitle("Доставка и оплата");
+$APPLICATION->SetPageProperty("description", "Доставка по России, Беларуси и Казахстану: Почта России, СДЭК, 5Post, Яндекс. Бесплатно от 8 500 ₽ при доставке 5Post. По Кирову — в день заказа. Условия оплаты и возврата.");
+$APPLICATION->SetTitle("Доставка, оплата и возврат — Эстетика-PRO");
 ?>
 <div class="delPay-page">
 	<div class="delPay-page-wrap payment">

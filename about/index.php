@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetPageProperty("title", "О нас");
+$APPLICATION->SetPageProperty("description", "Интернет-магазин профессиональных материалов для маникюра. Проверяем качество брендов, сами фотографируем каждый оттенок, консультируем мастеров и проводим обучение.");
+$APPLICATION->SetPageProperty("title", "О магазине Эстетика-PRO — материалы для маникюра");
 $APPLICATION->SetTitle("О нас");
 ?>
 <div class="about-page">

@@ -1,8 +1,7 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("title", "Каталог товаров");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetPageProperty("keywords", "материалы для наращивания, материалы для маникюра");
-$APPLICATION->SetTitle("Каталог товаров");?>
+$APPLICATION->SetPageProperty("description", "Базы, топы, гель-лаки, гели, акригели, инструменты, средства для дезинфекции и косметика для тела. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
+$APPLICATION->SetTitle("Каталог материалов для маникюра — Эстетика-PRO");?>
 
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
@@ -32,7 +31,7 @@ $APPLICATION->SetTitle("Каталог товаров");?>
 		"DETAIL_PAGER_TEMPLATE" => "",
 		"DETAIL_PAGER_TITLE" => "Страница",
 		"DETAIL_PROPERTY_CODE" => array(
-			0 => "",
+			0 => "PRODUCT",
 			1 => "",
 		),
 		"DETAIL_SET_CANONICAL_URL" => "N",
@@ -70,9 +69,9 @@ $APPLICATION->SetTitle("Каталог товаров");?>
 		"PREVIEW_TRUNCATE_LEN" => "",
 		"SEF_MODE" => "Y",
 		"SET_LAST_MODIFIED" => "N",
-		"SET_STATUS_404" => "N",
+		"SET_STATUS_404" => "Y",
 		"SET_TITLE" => "Y",
-		"SHOW_404" => "N",
+		"SHOW_404" => "Y",
 		"SORT_BY1" => "ACTIVE_FROM",
 		"SORT_BY2" => "SORT",
 		"SORT_ORDER1" => "DESC",

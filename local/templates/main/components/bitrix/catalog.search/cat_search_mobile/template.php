@@ -15,8 +15,8 @@ $this->setFrameMode(true);
 <?
 
 $arElements = $APPLICATION->IncludeComponent(
-	"bitrix:search.page",
-	".default",
+    "arturgolubev:search.page",
+	"",
 	Array(
 		"RESTART" => $arParams["RESTART"],
 		"NO_WORD_LOGIC" => $arParams["NO_WORD_LOGIC"],

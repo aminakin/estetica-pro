@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetTitle("Обучение");
+$APPLICATION->SetPageProperty("description", "Курсы и мастер-классы по маникюру в Кирове. Обучаем более 10 лет: 6 практикующих инструкторов, оборудованные классы, работа на топовых материалах. Смотрите расписание курсов.");
+$APPLICATION->SetTitle("Курсы маникюра в Кирове — обучение в Эстетика-PRO");
 ?>
 <div class="courses-page">
 <?$APPLICATION->IncludeComponent(

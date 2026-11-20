@@ -14,34 +14,15 @@
 
 $this->setFrameMode(true);
 $this->addExternalCss("/bitrix/css/main/bootstrap.css");
+
+$protocol = (\Bitrix\Main\Context::getCurrent()->getRequest()->isHttps() ? 'https' : 'http') . '://';
+$host = $_SERVER['HTTP_HOST'];
+$canonicalUrl = $protocol . $host . $arParams['SEF_FOLDER'];
+
+$APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
 ?>
 <div class="row">
-<?/*div class="col-md-3">
-
-<?
-
-$APPLICATION->IncludeComponent(
-	"bitrix:catalog.section.list",
-	"catalog-right",
-	array(
-		"IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
-		"IBLOCK_ID" => $arParams["IBLOCK_ID"],
-		"CACHE_TYPE" => $arParams["CACHE_TYPE"],
-		"CACHE_TIME" => $arParams["CACHE_TIME"],
-		"CACHE_GROUPS" => $arParams["CACHE_GROUPS"],
-		"COUNT_ELEMENTS" => $arParams["SECTION_COUNT_ELEMENTS"],
-		"TOP_DEPTH" => $arParams["SECTION_TOP_DEPTH"],
-		"SECTION_URL" => $arResult["FOLDER"].$arResult["URL_TEMPLATES"]["section"],
-		"VIEW_MODE" => $arParams["SECTIONS_VIEW_MODE"],
-		"SHOW_PARENT_NAME" => $arParams["SECTIONS_SHOW_PARENT_NAME"],
-		"HIDE_SECTION_NAME" => (isset($arParams["SECTIONS_HIDE_SECTION_NAME"]) ? $arParams["SECTIONS_HIDE_SECTION_NAME"] : "N"),
-		"ADD_SECTIONS_CHAIN" => (isset($arParams["ADD_SECTIONS_CHAIN"]) ? $arParams["ADD_SECTIONS_CHAIN"] : '')
-	),
-	$component,
-	array("HIDE_ICONS" => "Y")
-);
-?>
-</div*/?>
+    <h1 class="section-title col-xs-12 important-title major-title-pages"><?$APPLICATION->ShowTitle();?></h1>
 <div class="col-md-12">
 <?
 if ($arParams["USE_COMPARE"] === "Y")

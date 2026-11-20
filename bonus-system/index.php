@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetPageProperty("title", "Бонусная система");
+$APPLICATION->SetPageProperty("description", "3% бонусами с каждой покупки, при накоплениях от 100 000 ₽ — 5%. Бонусами можно оплатить до 50% заказа. Карта оформляется автоматически при регистрации на сайте.");
+$APPLICATION->SetPageProperty("title", "Бонусная система Эстетика-PRO — до 5% бонусами с покупки");
 $APPLICATION->SetTitle("Бонусная система");
 ?>
 <div class="bonus-page">

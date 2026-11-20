@@ -24,7 +24,7 @@ $arUrlRewrite=array (
     'PATH' => '/personal/orders/index.php',
     'SORT' => 100,
   ),
-  71 => 
+  76 => 
   array (
     'CONDITION' => '#^/new-catalog/#',
     'RULE' => '',
@@ -40,7 +40,7 @@ $arUrlRewrite=array (
     'PATH' => '/courses/index.php',
     'SORT' => 100,
   ),
-  70 => 
+  75 => 
   array (
     'CONDITION' => '#^/palitra/#',
     'RULE' => '',
@@ -48,7 +48,7 @@ $arUrlRewrite=array (
     'PATH' => '/palitra/index.php',
     'SORT' => 100,
   ),
-  72 => 
+  77 => 
   array (
     'CONDITION' => '#^/catalog/#',
     'RULE' => '',

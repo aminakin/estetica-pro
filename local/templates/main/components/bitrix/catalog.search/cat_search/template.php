@@ -21,8 +21,8 @@ global $notAvailable;
 
 <div class="search-head-block">
     <? $arElements = $APPLICATION->IncludeComponent(
-        //"arturgolubev:search.page",
-        "bitrix:search.page",
+        "arturgolubev:search.page",
+        //"bitrix:search.page",
         "",
         array(
             "RESTART" => $arParams["RESTART"],

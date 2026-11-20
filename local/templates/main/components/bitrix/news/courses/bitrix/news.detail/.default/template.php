@@ -16,7 +16,8 @@ if ($arResult['IBLOCK_SECTION_ID'] == 1):
 elseif ($arResult['IBLOCK_SECTION_ID'] == 2):
 	$course_section = 'lash';
 endif;
-//$dateRange = Courses::getDateRange($arResult['PROPERTIES']['PERIOD_DATE']['VALUE'], $arResult['PROPERTIES']['PERIOD_DATE']['DESCRIPTION']);
+
+use Bitrix\Main\Type\Date;
 
 ?>
 <section class="blocks-detail-course">
@@ -28,34 +29,40 @@ endif;
 			<?php if (!empty($arResult['PROPERTIES']['TYPE_COURSE']['VALUE'])): ?>
 				<div class="type-course">
 					<div><?php echo $arResult['PROPERTIES']['TYPE_COURSE']['VALUE'] . " "; ?></div>
-					<?
 
-					//var_export($arResult['PROPERTIES']['PERIOD_DATE']['DESCRIPTION']);
-					foreach ($arResult['PROPERTIES']['PERIOD_DATE']['DESCRIPTION'] as $key => $item) {
-						if (preg_match('/(\d{2}\.\d{2}\.\d{4})/', $item, $matches)) {
-							$date[] = ' - ' . $matches[1];
-						}
-					}
-
-					foreach ($arResult['PROPERTIES']['PERIOD_DATE']['VALUE'] as $key => $value) {
-						$currentDate = strtotime($value);
-						$now = time();
-						//$nextDate = isset($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'][$key + 1]) ? strtotime($arItem['PROPERTIES']['PERIOD_DATE']['VALUE'][$key + 1]) : null;
-						if ($currentDate <= $now) {
-							continue;
-						} else {
-							//$count++;
-							//if ($count == 1) {
-							echo date('d.m.Y', $currentDate) . $date[$key] . "\n <br>";
-							//}
-						}
-					}
-
-					unset($date);
-					?>
 					<span> <?= $arResult['PROPERTIES']['FORM_STYLE']['VALUE']; ?></span>
 				</div>
 			<?php endif; ?>
+            <?
+                if ($arResult['PROPERTIES']['PERIOD_DATE']['VALUE']) { ?>
+                <div class="course-date">
+                    <?php foreach ($arResult['PROPERTIES']['PERIOD_DATE']['VALUE'] as $key => $value) {
+                        $start = $value;
+                        $finish = '';
+                        $date = '';
+                        $finishRaw = $arResult['PROPERTIES']['PERIOD_DATE']['DESCRIPTION'][$key];
+
+                        if (preg_match('/\d{2}\.\d{2}\.\d{2}/', $finishRaw, $matches)) {
+                            $finish = $matches[0];
+                        }
+    
+                        if ($start) {
+                            $dateObj = new Date($start, 'd.m.y');
+                            $date = $dateObj->format('d.m.Y');
+                        }
+
+                        if ($finish) {
+                            $dateObj = new Date($finish, 'd.m.y');
+                            $date .= ' - ' . $dateObj->format('d.m.Y');
+                        }
+
+                        if ($date) {
+                            echo $date . "\n <br>";
+                        }
+                    }?>
+                </div>
+                <?php } 
+            ?>
 			<a href="https://t.me/+79229776867" target="_blank">
 				<?= GetMessage('WRITE'); ?>
 			</a>

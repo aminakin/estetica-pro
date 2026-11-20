@@ -5,8 +5,8 @@ $APPLICATION->SetTitle("Оформление заказа");
 global $USER;
 
 $APPLICATION->IncludeComponent(
-	"addamant:sale.order.ajax", 
-	"order_new", 
+	"addamant:sale.order.ajax",
+	"order_new",
 	[
 		"ACTION_VARIABLE" => "soa-action",
 		"ADDITIONAL_PICT_PROP_14" => "-",

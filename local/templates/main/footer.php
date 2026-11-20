@@ -366,6 +366,17 @@
     <div><img src="https://mc.yandex.ru/watch/51439306" style="position:absolute; left:-9999px;" alt="" /></div>
 </noscript>
 <!-- /Yandex.Metrika counter -->
+<? $APPLICATION->IncludeComponent(
+        "bitrix:breadcrumb",
+        "schema",
+        array(
+                "COMPONENT_TEMPLATE" => ".default",
+                "START_FROM" => "0",
+                "PATH" => "",
+                "SITE_ID" => "s1"
+        ),
+        false
+); ?>
 </body>
 
 </html>

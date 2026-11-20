@@ -1,14 +1,13 @@
 <?
 xhprof_enable(XHPROF_FLAGS_CPU + XHPROF_FLAGS_MEMORY);
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("title", "Каталог товаров");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetPageProperty("keywords", "материалы для наращивания, материалы для маникюра");
-$APPLICATION->SetTitle("Каталог товаров");
+$APPLICATION->SetPageProperty("title", "Каталог по брендам");
+$APPLICATION->SetPageProperty("description", "Luxio, Grattol, InGarden, IVA Nails, LINTO, Monami, Nail Republic, ONELAF, Ta2 и другие бренды материалов для маникюра. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
+$APPLICATION->SetTitle("Каталог материалов для маникюра — Эстетика-PRO");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"addamant", 
-	array(
+	[
 		"ACTION_VARIABLE" => "action",
 		"ADD_ELEMENT_CHAIN" => "Y",
 		"ADD_PICT_PROP" => "MORE_PHOTO",
@@ -30,26 +29,26 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"COMMON_SHOW_CLOSE_POPUP" => "Y",
 		"COMPARE_ELEMENT_SORT_FIELD" => "sort",
 		"COMPARE_ELEMENT_SORT_ORDER" => "asc",
-		"COMPARE_FIELD_CODE" => array(
+		"COMPARE_FIELD_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"COMPARE_NAME" => "CATALOG_COMPARE_LIST",
 		"COMPARE_POSITION" => "top left",
 		"COMPARE_POSITION_FIXED" => "Y",
-		"COMPARE_PROPERTY_CODE" => array(
+		"COMPARE_PROPERTY_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"COMPATIBLE_MODE" => "Y",
 		"COMPONENT_TEMPLATE" => "addamant",
 		"CONVERT_CURRENCY" => "N",
 		"DETAIL_ADD_DETAIL_TO_SLIDER" => "Y",
-		"DETAIL_ADD_TO_BASKET_ACTION" => array(
+		"DETAIL_ADD_TO_BASKET_ACTION" => [
 			0 => "ADD",
-		),
-		"DETAIL_ADD_TO_BASKET_ACTION_PRIMARY" => array(
-		),
+		],
+		"DETAIL_ADD_TO_BASKET_ACTION_PRIMARY" => [
+		],
 		"DETAIL_BACKGROUND_IMAGE" => "-",
 		"DETAIL_BLOG_EMAIL_NOTIFY" => "N",
 		"DETAIL_BLOG_URL" => "catalog_comments",
@@ -57,25 +56,25 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"DETAIL_BRAND_USE" => "N",
 		"DETAIL_BROWSER_TITLE" => "-",
 		"DETAIL_CHECK_SECTION_ID_VARIABLE" => "N",
-		"DETAIL_DETAIL_PICTURE_MODE" => array(
+		"DETAIL_DETAIL_PICTURE_MODE" => [
 			0 => "POPUP",
 			1 => "MAGNIFIER",
-		),
+		],
 		"DETAIL_DISPLAY_NAME" => "Y",
 		"DETAIL_DISPLAY_PREVIEW_TEXT_MODE" => "H",
 		"DETAIL_FB_USE" => "N",
 		"DETAIL_IMAGE_RESOLUTION" => "16by9",
-		"DETAIL_MAIN_BLOCK_OFFERS_PROPERTY_CODE" => array(
-		),
-		"DETAIL_MAIN_BLOCK_PROPERTY_CODE" => array(
-		),
+		"DETAIL_MAIN_BLOCK_OFFERS_PROPERTY_CODE" => [
+		],
+		"DETAIL_MAIN_BLOCK_PROPERTY_CODE" => [
+		],
 		"DETAIL_META_DESCRIPTION" => "-",
 		"DETAIL_META_KEYWORDS" => "-",
-		"DETAIL_OFFERS_FIELD_CODE" => array(
+		"DETAIL_OFFERS_FIELD_CODE" => [
 			0 => "",
 			1 => "",
-		),
-		"DETAIL_OFFERS_PROPERTY_CODE" => array(
+		],
+		"DETAIL_OFFERS_PROPERTY_CODE" => [
 			0 => "IZGIB",
 			1 => "TOLSHCHINA",
 			2 => "TSVET_UPAKOVKI",
@@ -89,21 +88,22 @@ $APPLICATION->SetTitle("Каталог товаров");
 			10 => "TOLSHINA",
 			11 => "65",
 			12 => "",
-		),
+		],
 		"DETAIL_PRODUCT_INFO_BLOCK_ORDER" => "sku,props",
 		"DETAIL_PRODUCT_PAY_BLOCK_ORDER" => "rating,price,priceRanges,quantity,quantityLimit,buttons",
-		"DETAIL_PROPERTY_CODE" => array(
-			0 => "MASTERS_CHOISE",
-			1 => "AKTSIONNYY",
-			2 => "SKIDKA",
-			3 => "BRAND",
-			4 => "ARTICUL",
-			5 => "VALUE",
-			6 => "DENSITY",
-			7 => "HUE",
-			8 => "",
-		),
-		"DETAIL_SET_CANONICAL_URL" => "N",
+		"DETAIL_PROPERTY_CODE" => [
+			0 => "",
+			1 => "MASTERS_CHOISE",
+			2 => "AKTSIONNYY",
+			3 => "SKIDKA",
+			4 => "BRAND",
+			5 => "ARTICUL",
+			6 => "VALUE",
+			7 => "DENSITY",
+			8 => "HUE",
+			9 => "",
+		],
+		"DETAIL_SET_CANONICAL_URL" => "Y",
 		"DETAIL_SET_VIEWED_IN_COMPONENT" => "N",
 		"DETAIL_SHOW_POPULAR" => "N",
 		"DETAIL_SHOW_SLIDER" => "Y",
@@ -124,30 +124,30 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"ELEMENT_SORT_ORDER" => "asc",
 		"ELEMENT_SORT_ORDER2" => "asc",
 		"FILE_404" => "",
-		"FILTER_FIELD_CODE" => array(
+		"FILTER_FIELD_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"FILTER_HIDE_ON_MOBILE" => "N",
 		"FILTER_NAME" => "arrFilter",
-		"FILTER_OFFERS_FIELD_CODE" => array(
+		"FILTER_OFFERS_FIELD_CODE" => [
 			0 => "",
 			1 => "",
-		),
-		"FILTER_OFFERS_PROPERTY_CODE" => array(
+		],
+		"FILTER_OFFERS_PROPERTY_CODE" => [
 			0 => "",
 			1 => "IRGIB",
 			2 => "TOLSHINA",
 			3 => "65",
 			4 => "",
-		),
-		"FILTER_PRICE_CODE" => array(
+		],
+		"FILTER_PRICE_CODE" => [
 			0 => "Типовое соглашение с клиентами",
-		),
-		"FILTER_PROPERTY_CODE" => array(
+		],
+		"FILTER_PROPERTY_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"FILTER_VIEW_MODE" => "HORIZONTAL",
 		"FORUM_ID" => "1",
 		"GIFTS_DETAIL_BLOCK_TITLE" => "Выберите один из подарков",
@@ -168,20 +168,20 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"GIFTS_SHOW_OLD_PRICE" => "Y",
 		"HIDE_NOT_AVAILABLE" => "N",
 		"HIDE_NOT_AVAILABLE_OFFERS" => "L",
-		"IBLOCK_ID" => IblockHelper::getIdByCode('catalog'),
+		"IBLOCK_ID" => IblockHelper::getIdByCode("catalog"),
 		"IBLOCK_TYPE" => "catalog",
 		"INCLUDE_SUBSECTIONS" => "A",
 		"INSTANT_RELOAD" => "N",
-		"LABEL_PROP" => array(
+		"LABEL_PROP" => [
 			0 => "NEW",
 			1 => "AKTSIONNYY",
 			2 => "SALE_RESNITSY",
-		),
-		"LABEL_PROP_MOBILE" => array(
+		],
+		"LABEL_PROP_MOBILE" => [
 			0 => "NEW",
 			1 => "AKTSIONNYY",
 			2 => "SALE_RESNITSY",
-		),
+		],
 		"LABEL_PROP_POSITION" => "top-left",
 		"LAZY_LOAD" => "Y",
 		"LINE_ELEMENT_COUNT" => "31",
@@ -193,12 +193,12 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"LIST_ENLARGE_PRODUCT" => "STRICT",
 		"LIST_META_DESCRIPTION" => "-",
 		"LIST_META_KEYWORDS" => "-",
-		"LIST_OFFERS_FIELD_CODE" => array(
+		"LIST_OFFERS_FIELD_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"LIST_OFFERS_LIMIT" => "0",
-		"LIST_OFFERS_PROPERTY_CODE" => array(
+		"LIST_OFFERS_PROPERTY_CODE" => [
 			0 => "IZGIB",
 			1 => "TOLSHCHINA",
 			2 => "TSVET_UPAKOVKI",
@@ -212,16 +212,15 @@ $APPLICATION->SetTitle("Каталог товаров");
 			10 => "TOLSHINA",
 			11 => "65",
 			12 => "",
-		),
+		],
 		"LIST_PRODUCT_BLOCKS_ORDER" => "price,quantityLimit,sku,quantity,buttons,compare,props",
 		"LIST_PRODUCT_ROW_VARIANTS" => "[{'VARIANT':'3','BIG_DATA':false},{'VARIANT':'3','BIG_DATA':false},{'VARIANT':'3','BIG_DATA':false},{'VARIANT':'3','BIG_DATA':false}]",
-		"LIST_PROPERTY_CODE" => array(
+		"LIST_PROPERTY_CODE" => [
 			0 => "",
 			1 => "ICON",
 			2 => "",
-		),
-		"LIST_PROPERTY_CODE_MOBILE" => array(
-		),
+		],
+		"LIST_PROPERTY_CODE_MOBILE" => "",
 		"LIST_SHOW_SLIDER" => "N",
 		"LIST_SLIDER_INTERVAL" => "3000",
 		"LIST_SLIDER_PROGRESS" => "N",
@@ -240,7 +239,7 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"MESS_PRICE_RANGES_TITLE" => "Цены",
 		"MESS_PROPERTIES_TAB" => "Характеристики",
 		"MESS_SHOW_MAX_QUANTITY" => "Наличие",
-		"OFFERS_CART_PROPERTIES" => array(
+		"OFFERS_CART_PROPERTIES" => [
 			0 => "IZGIB",
 			1 => "TOLSHCHINA",
 			2 => "TSVET_UPAKOVKI",
@@ -249,13 +248,13 @@ $APPLICATION->SetTitle("Каталог товаров");
 			5 => "TOLSHCHINA_1",
 			6 => "RAZMER",
 			7 => "AROMAT",
-		),
+		],
 		"OFFERS_SORT_FIELD" => "shows",
 		"OFFERS_SORT_FIELD2" => "shows",
 		"OFFERS_SORT_ORDER" => "asc",
 		"OFFERS_SORT_ORDER2" => "asc",
 		"OFFER_ADD_PICT_PROP" => "-",
-		"OFFER_TREE_PROPS" => array(
+		"OFFER_TREE_PROPS" => [
 			0 => "IZGIB",
 			1 => "TOLSHCHINA",
 			2 => "TSVET_UPAKOVKI",
@@ -263,7 +262,7 @@ $APPLICATION->SetTitle("Каталог товаров");
 			4 => "TSVET",
 			5 => "RAZMER",
 			6 => "AROMAT",
-		),
+		],
 		"PAGER_BASE_LINK_ENABLE" => "N",
 		"PAGER_DESC_NUMBERING" => "N",
 		"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
@@ -274,15 +273,15 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"PAGE_ELEMENT_COUNT" => "16",
 		"PARTIAL_PRODUCT_PROPERTIES" => "Y",
 		"PATH_TO_SMILE" => "/bitrix/images/forum/smile/",
-		"PRICE_CODE" => array(
+		"PRICE_CODE" => [
 			0 => "Типовое соглашение с клиентами",
-		),
+		],
 		"PRICE_VAT_INCLUDE" => "Y",
 		"PRICE_VAT_SHOW_VALUE" => "N",
 		"PRODUCT_DISPLAY_MODE" => "Y",
 		"PRODUCT_ID_VARIABLE" => "id",
-		"PRODUCT_PROPERTIES" => array(
-		),
+		"PRODUCT_PROPERTIES" => [
+		],
 		"PRODUCT_PROPS_VARIABLE" => "prop",
 		"PRODUCT_QUANTITY_VARIABLE" => "quantity",
 		"PRODUCT_SUBSCRIPTION" => "Y",
@@ -327,10 +326,10 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"TOP_LINE_ELEMENT_COUNT" => "31",
 		"TOP_PRODUCT_BLOCKS_ORDER" => "price,props,sku,quantityLimit,quantity,buttons,compare",
 		"TOP_PRODUCT_ROW_VARIANTS" => "[{'VARIANT':'2','BIG_DATA':false},{'VARIANT':'2','BIG_DATA':false},{'VARIANT':'2','BIG_DATA':false}]",
-		"TOP_PROPERTY_CODE" => array(
+		"TOP_PROPERTY_CODE" => [
 			0 => "",
 			1 => "",
-		),
+		],
 		"TOP_PROPERTY_CODE_MOBILE" => "",
 		"TOP_SHOW_SLIDER" => "Y",
 		"TOP_SLIDER_INTERVAL" => "3000",
@@ -351,26 +350,26 @@ $APPLICATION->SetTitle("Каталог товаров");
 		"USE_GIFTS_DETAIL" => "N",
 		"USE_GIFTS_MAIN_PR_SECTION_LIST" => "N",
 		"USE_GIFTS_SECTION" => "N",
-		"USE_MAIN_ELEMENT_SECTION" => "N",
+		"USE_MAIN_ELEMENT_SECTION" => "Y",
 		"USE_PRICE_COUNT" => "N",
 		"USE_PRODUCT_QUANTITY" => "Y",
 		"USE_REVIEW" => "N",
 		"USE_SALE_BESTSELLERS" => "N",
 		"USE_STORE" => "N",
 		"SHOW_SKU_DESCRIPTION" => "N",
-		"SEF_URL_TEMPLATES" => array(
+		"SEF_URL_TEMPLATES" => [
 			"sections" => "",
 			"section" => "#SECTION_CODE#/",
 			"element" => "#SECTION_CODE#/#ELEMENT_CODE#/",
 			"compare" => "compare.php?action=#ACTION_CODE#",
 			"smart_filter" => "#SECTION_CODE#/filter/#SMART_FILTER_PATH#/apply/",
-		),
-		"VARIABLE_ALIASES" => array(
-			"compare" => array(
+		],
+		"VARIABLE_ALIASES" => [
+			"compare" => [
 				"ACTION_CODE" => "action",
-			),
-		)
-	),
+			],
+		]
+	],
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
 

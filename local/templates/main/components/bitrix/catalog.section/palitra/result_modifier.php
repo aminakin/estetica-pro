@@ -7,3 +7,13 @@
 
 $component = $this->getComponent();
 $arParams = $component->applyTemplateModifications();
+
+$canonicalUrl = $APPLICATION->GetCurPage(false);
+$arResult['CANONICAL_SECTION_URL'] = $canonicalUrl;
+
+$component = $this->__component;
+if (is_object($component)) {
+    $component->SetResultCacheKeys([
+        'CANONICAL_SECTION_URL'
+    ]);
+}

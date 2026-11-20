@@ -1,8 +1,8 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 
-$APPLICATION->SetPageProperty("description", "Купить товары для маникюра в интернет-магазине Эстетика-PRO: гель-лаки, базы, гели и косметика. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
-$APPLICATION->SetTitle("Эстетика-PRO");
+$APPLICATION->SetPageProperty("description", "Купить материалы для маникюра в интернет-магазине Эстетика-PRO по ценам производителя с доставкой по России. ✓ Оригинал ✓ Отправка за 1 рабочий день");
+$APPLICATION->SetTitle("Интернет-магазин материалов для маникюра — Эстетика-PRO");
 $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/scrollpage.js');
 ?>
 <?$GLOBALS['sliderFilter']=['!PROPERTY_SLIDER'=>false, '>=PROPERTY_DATE_END_SALE'=>ConvertDateTime(date('d.m.Y'), "YYYY-MM-DD")." 00:00:00"]?>

@@ -9,7 +9,7 @@ global $APPLICATION;
 
 //delayed function must return a string
 if(empty($arResult))
-	return "";
+    return "";
 
 $strReturn = '';
 
@@ -18,27 +18,26 @@ $itemSize = count($arResult);
 if (stripos($APPLICATION->GetCurDir(), '/personal/') !== false) {
     $itemSize = 0;
     $strReturn .= '
-					<a href="/" title="Эстетика-PRO" itemprop="url"><span itemprop="title">Эстетика-PRO</span></a>
+					<a href="/" title="Эстетика-PRO"><span>Эстетика-PRO</span></a>
 					<span class="separet"> / </span>  
 					<span>Личный кабинет</span>
 			';
 }
 for($index = 0; $index < $itemSize; $index++){
-	$title = htmlspecialcharsex($arResult[$index]["TITLE"]);
+    $title = htmlspecialcharsex($arResult[$index]["TITLE"]);
 
-	$nextRef = ($index < $itemSize-2 && $arResult[$index+1]["LINK"] <> ""? ' itemref="bx_breadcrumb_'.($index+1).'"' : '');
-	$child = ($index > 0? ' itemprop="child"' : '');
-		$arrow = ($index > 0? '<span class="separet"> / </span>  ' : '');
-	if($arResult[$index]["LINK"] <> "" && $index != $itemSize-1){
-		$strReturn .= ''.$arrow.'
-				<a href="'.$arResult[$index]["LINK"].'" title="'.$title.'" itemprop="url">
-					<span itemprop="title">'.$title.'</span>
+    $nextRef = ($index < $itemSize-2 && $arResult[$index+1]["LINK"] <> ""? ' itemref="bx_breadcrumb_'.($index+1).'"' : '');
+    $arrow = ($index > 0? '<span class="separet"> / </span>  ' : '');
+    if($arResult[$index]["LINK"] <> "" && $index != $itemSize-1){
+        $strReturn .= ''.$arrow.'
+				<a href="'.$arResult[$index]["LINK"].'" title="'.$title.'">
+					<span>'.$title.'</span>
 				</a>';
-	}else{
-		$strReturn .= ''.$arrow.'
+    }else{
+        $strReturn .= ''.$arrow.'
 				<span>'.$title.'</span>
 			';
-	}
+    }
 }
 
 $strReturn .= '</nav>';

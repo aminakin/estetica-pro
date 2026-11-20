@@ -121,10 +121,14 @@ foreach ($arResult['ITEMS'] as &$item) {
 
 $arResult['SEO_VALUES'] = $arParams['SEO_VALUES'];
 
+$canonicalUrl = $APPLICATION->GetCurPage(false);
+$arResult['CANONICAL_SECTION_URL'] = $canonicalUrl;
+
 $component = $this->__component;
 if (is_object($component)) {
     // Сохраняем ключи, чтобы они были доступны в component_epilog.php даже при отдаче из кеша
     $component->SetResultCacheKeys([
-        'SEO_VALUES'
+        'SEO_VALUES',
+        'CANONICAL_SECTION_URL'
     ]);
 }

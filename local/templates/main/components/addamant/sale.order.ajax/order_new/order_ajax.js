@@ -6283,9 +6283,9 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 								
 						if(this.params.SHOW_REGION_BLOCK_WHEN_USE_DELIVERY.includes(currentDelivery.ID) ||
 							rusPostType !== null && rusPostType.value == 'Отделение'){
-							$('#bx-soa-region').removeClass('no');
+							//$('#bx-soa-region').removeClass('no');
 						}else{
-							$('#bx-soa-region').addClass('no');
+							//$('#bx-soa-region').addClass('no');
 						}
 
 						// 129684

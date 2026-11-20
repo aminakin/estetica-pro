@@ -73,3 +73,14 @@ if (!empty($arParams['SEO_VALUES']['SECTION_META_DESCRIPTION'])) {
 if (!empty($arParams['SEO_VALUES']['SECTION_PAGE_TITLE'])) {
     $APPLICATION->SetTitle($arParams['SEO_VALUES']['SECTION_PAGE_TITLE']);
 }
+
+if (!empty($arResult['CANONICAL_SECTION_URL'])) {
+    $protocol = (\Bitrix\Main\Context::getCurrent()->getRequest()->isHttps() ? 'https' : 'http') . '://';
+    $host = $_SERVER['HTTP_HOST'];
+
+    // Берем базовый URL раздела
+    $canonicalUrl = $protocol . $host . $arResult['CANONICAL_SECTION_URL'];
+
+    // Добавляем тег в <head> страницы
+    $APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
+}

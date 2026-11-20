@@ -1,7 +1,8 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetTitle("New");
+$APPLICATION->SetPageProperty("title", "Новинки для маникюра — Эстетика-PRO");
+$APPLICATION->SetPageProperty("description", "Новые гель-лаки, базы, гели и косметика в магазине Эстетика-PRO. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
+$APPLICATION->SetTitle("Новинки");
 $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/scrollpage.js'); ?>
 <div class="page_section_wrapper">
 	<div class="row">

@@ -14,8 +14,18 @@
 
 $this->setFrameMode(true);
 $this->addExternalCss("/bitrix/css/main/bootstrap.css");
+
+$this->setFrameMode(true);
+$this->addExternalCss("/bitrix/css/main/bootstrap.css");
+
+$protocol = (\Bitrix\Main\Context::getCurrent()->getRequest()->isHttps() ? 'https' : 'http') . '://';
+$host = $_SERVER['HTTP_HOST'];
+$canonicalUrl = $protocol . $host . $arParams['SEF_FOLDER'];
+
+$APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
 ?>
 <div class="row">
+    <h1 class="section-title col-xs-12 important-title major-title-pages"><?$APPLICATION->ShowTitle();?></h1>
 	<div class="col-md-12">
 		<?
 		if ($arParams["USE_COMPARE"] === "Y") {

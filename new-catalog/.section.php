@@ -1,5 +1,5 @@
 <?
-$sSectionName = "estetica-pro.ru";
+$sSectionName = "Каталог";
 $arDirProperties = Array(
 
 );

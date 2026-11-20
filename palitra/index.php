@@ -1,8 +1,9 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
-$APPLICATION->SetTitle("Гель-лаки");?><?$APPLICATION->IncludeComponent(
+$APPLICATION->SetPageProperty("title", "Палитры гель-лаков");
+$APPLICATION->SetPageProperty("description", "Палитры гель-лаков Grattol, InGarden, IVA Nails, LINTO, Monami, Nail Republic, Ta2, камуфлирующих баз и цветных гелей Luxio. Выберите оттенок по фото и закажите с отправкой за 1 рабочий день.");
+$APPLICATION->SetTitle("Палитры гель-лаков с фото оттенков — Эстетика-PRO");?><?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
-	"palitra", 
+	"palitra",
 	array(
 		"ACTION_VARIABLE" => "action",
 		"ADD_ELEMENT_CHAIN" => "Y",

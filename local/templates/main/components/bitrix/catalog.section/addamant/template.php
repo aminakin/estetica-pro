@@ -129,12 +129,12 @@ if ($showTopPager)
 	</div>
 	<?
 }
-$sectionTitle = $arResult['NAME'];
+$sectionTitle = $arResult['SEO_VALUES']['SECTION_PAGE_TITLE'];
 if (empty($sectionTitle)) {
-    $sectionTitle = $arResult['IPROPERTY_VALUES']['SECTION_PAGE_TITLE'];
+    $sectionTitle = $arResult['NAME'];
 }
 if (empty($sectionTitle)) {
-    $sectionTitle = $arResult['SEO_VALUES']['SECTION_PAGE_TITLE'];
+    $sectionTitle = $arResult['IPROPERTY_VALUES']['SECTION_PAGE_TITLE'];
 }
 ?>
 <?php $this->SetViewTarget("sectionTitle"); ?>

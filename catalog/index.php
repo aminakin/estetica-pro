@@ -1,9 +1,9 @@
 <?
 xhprof_enable(XHPROF_FLAGS_CPU + XHPROF_FLAGS_MEMORY);
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("title", "Каталог по брендам");
+$APPLICATION->SetPageProperty("title", "Материалы для маникюра по брендам — каталог Эстетика-PRO");
 $APPLICATION->SetPageProperty("description", "Luxio, Grattol, InGarden, IVA Nails, LINTO, Monami, Nail Republic, ONELAF, Ta2 и другие бренды материалов для маникюра. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
-$APPLICATION->SetTitle("Каталог материалов для маникюра — Эстетика-PRO");
+$APPLICATION->SetTitle("Каталог по брендам");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"addamant", 

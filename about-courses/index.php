@@ -2,6 +2,19 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "Курсы и мастер-классы по маникюру в Кирове. Обучаем более 10 лет: 6 практикующих инструкторов, оборудованные классы, работа на топовых материалах. Смотрите расписание курсов.");
 $APPLICATION->SetTitle("Курсы маникюра в Кирове — обучение в Эстетика-PRO");
+
+$APPLICATION->IncludeComponent(
+        "bitrix:main.include",
+        "",
+        Array(
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "inc",
+                "EDIT_TEMPLATE" => "",
+                "PATH" => "/include/canonical.php",
+                "FOLDER" => basename(__DIR__),
+        )
+);
+
 ?>
 <div class="courses-page">
 <?$APPLICATION->IncludeComponent(

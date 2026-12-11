@@ -1,7 +1,7 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("title", "Каталог товаров");
+$APPLICATION->SetPageProperty("title", "Каталог материалов для маникюра — Эстетика-PRO");
 $APPLICATION->SetPageProperty("description", "Базы, топы, гель-лаки, гели, акригели, инструменты, средства для дезинфекции и косметика для тела. Оригинал по цене производителя, отправка за 1 рабочий день по России.");
-$APPLICATION->SetTitle("Каталог материалов для маникюра — Эстетика-PRO");?>
+$APPLICATION->SetTitle("Каталог товаров");?>
 
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news", 

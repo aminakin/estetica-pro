@@ -3,6 +3,19 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "Интернет-магазин профессиональных материалов для маникюра. Проверяем качество брендов, сами фотографируем каждый оттенок, консультируем мастеров и проводим обучение.");
 $APPLICATION->SetPageProperty("title", "О магазине Эстетика-PRO — материалы для маникюра");
 $APPLICATION->SetTitle("О нас");
+
+$APPLICATION->IncludeComponent(
+        "bitrix:main.include",
+        "",
+        Array(
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "inc",
+                "EDIT_TEMPLATE" => "",
+                "PATH" => "/include/canonical.php",
+                "FOLDER" => basename(__DIR__),
+        )
+);
+
 ?>
 <div class="about-page">
 	<? $APPLICATION->IncludeComponent(

@@ -3,6 +3,18 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "3% бонусами с каждой покупки, при накоплениях от 100 000 ₽ — 5%. Бонусами можно оплатить до 50% заказа. Карта оформляется автоматически при регистрации на сайте.");
 $APPLICATION->SetPageProperty("title", "Бонусная система Эстетика-PRO — до 5% бонусами с покупки");
 $APPLICATION->SetTitle("Бонусная система");
+
+$APPLICATION->IncludeComponent(
+    "bitrix:main.include",
+    "",
+    Array(
+        "AREA_FILE_SHOW" => "file",
+        "AREA_FILE_SUFFIX" => "inc",
+        "EDIT_TEMPLATE" => "",
+        "PATH" => "/include/canonical.php",
+        "FOLDER" => basename(__DIR__),
+    )
+);
 ?>
 <div class="bonus-page">
 	<div class="decktop-wrap">

@@ -1,7 +1,7 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetPageProperty("title", "Палитры гель-лаков");
+$APPLICATION->SetPageProperty("title", "Палитры гель-лаков с фото оттенков — Эстетика-PRO");
 $APPLICATION->SetPageProperty("description", "Палитры гель-лаков Grattol, InGarden, IVA Nails, LINTO, Monami, Nail Republic, Ta2, камуфлирующих баз и цветных гелей Luxio. Выберите оттенок по фото и закажите с отправкой за 1 рабочий день.");
-$APPLICATION->SetTitle("Палитры гель-лаков с фото оттенков — Эстетика-PRO");?><?$APPLICATION->IncludeComponent(
+$APPLICATION->SetTitle("Палитры гель-лаков");?><?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"palitra",
 	array(

@@ -2,6 +2,19 @@
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "Доставка по России, Беларуси и Казахстану: Почта России, СДЭК, 5Post, Яндекс. Бесплатно от 8 500 ₽ при доставке 5Post. По Кирову — в день заказа. Условия оплаты и возврата.");
 $APPLICATION->SetTitle("Доставка, оплата и возврат — Эстетика-PRO");
+
+$APPLICATION->IncludeComponent(
+        "bitrix:main.include",
+        "",
+        Array(
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "inc",
+                "EDIT_TEMPLATE" => "",
+                "PATH" => "/include/canonical.php",
+                "FOLDER" => basename(__DIR__),
+        )
+);
+
 ?>
 <div class="delPay-page">
 	<div class="delPay-page-wrap payment">

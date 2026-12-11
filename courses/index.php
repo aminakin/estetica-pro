@@ -3,6 +3,19 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
 $APPLICATION->SetTitle("Обучение");
 $dir = $APPLICATION->GetCurDir();
+
+$APPLICATION->IncludeComponent(
+        "bitrix:main.include",
+        "",
+        Array(
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "inc",
+                "EDIT_TEMPLATE" => "",
+                "PATH" => "/include/canonical.php",
+                "FOLDER" => basename(__DIR__),
+        )
+);
+
 ?>
 <div class="courses-page list">
 	<? $APPLICATION->IncludeComponent(

@@ -22,7 +22,7 @@ $canonicalUrl = $protocol . $host . $arParams['SEF_FOLDER'];
 $APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
 ?>
 <div class="row">
-    <h1 class="section-title col-xs-12 important-title major-title-pages"><?$APPLICATION->ShowTitle();?></h1>
+    <h1 class="section-title col-xs-12 important-title major-title-pages"><?$APPLICATION->ShowTitle(false);?></h1>
 <div class="col-md-12">
 <?
 if ($arParams["USE_COMPARE"] === "Y")

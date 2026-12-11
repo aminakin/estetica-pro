@@ -5705,8 +5705,16 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			BX.cleanNode(deliveryInfoContainer);
 			currentDelivery = this.getSelectedDelivery();
 
-			//** скрываем описание для доставок не из пвз */ 
-			if(currentDelivery.ID != 46 && currentDelivery.ID != 32 && currentDelivery.ID != 31 && currentDelivery.ID != 129 && currentDelivery.ID != 136){
+			//** скрываем описание для доставок не из пвз */
+			let pvz = [
+				46,
+				32,
+				31,
+				129,
+				136,
+				137
+			];
+			if(!pvz.includes(+currentDelivery.ID)) {
 				return;
 			}
 
@@ -5784,7 +5792,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				]
 			});
 
-			if (currentDelivery.PRICE >= 0)
+			if (currentDelivery.PRICE > 0)
 			{
 				var additionalDeliveryMessage = '';
 				/*if(currentDelivery.ID == 46){
@@ -5800,6 +5808,10 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 						additionalDeliveryMessage = 'Чтобы получить бесплатную доставку СДЭК<br> стоимость товаров должна составлять 7 000'+/*+ summ +*//*' ₽'
 					}
 				}*/
+
+				if(currentDelivery.ID == 137) {
+					additionalDeliveryMessage = 'Стоимость доставки: ' + currentDelivery.PRICE_FORMATED;
+				}
 
 				if(currentDelivery.ID == 129){
 					let summ = 8500 - this.result.TOTAL.ORDER_PRICE;
@@ -8604,7 +8616,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				}else if(curDelivery.ID == 3){
 					this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SOA_SUM_DELIVERY'), deliveryValue, params));
 					this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SALE_SADC_TRANSIT'), '1 день', 'date'));
-				}else if(curDelivery.ID == 46 || curDelivery.ID == 47 || curDelivery.ID == 31 || curDelivery.ID == 32 || curDelivery.ID == 129 || curDelivery.ID == 132 || curDelivery.ID == 134){
+				}else if(curDelivery.ID == 46 || curDelivery.ID == 47 || curDelivery.ID == 31 || curDelivery.ID == 32 || curDelivery.ID == 129 || curDelivery.ID == 132 || curDelivery.ID == 134 || curDelivery.ID == 137){
 					this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SOA_SUM_DELIVERY'), deliveryValue, params));
 					this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SALE_SADC_TRANSIT'), curDelivery.PERIOD_TEXT, 'date'));
 					//this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SOA_MORE_WEIGHT'), deliveryValue, 'weight'));

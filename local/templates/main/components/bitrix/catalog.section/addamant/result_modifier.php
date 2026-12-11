@@ -119,7 +119,16 @@ foreach ($arResult['ITEMS'] as &$item) {
     }
 }
 
-$arResult['SEO_VALUES'] = $arParams['SEO_VALUES'];
+if ($arParams['SEO_VALUES']) {
+    $arResult['SEO_VALUES'] = $arParams['SEO_VALUES'];
+} else if ($arResult['ID']) {
+    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues($arParams['IBLOCK_ID'], $arResult['ID']);
+
+    // Получаем массив всех вычисленных/наследуемых SEO-значений
+    $seoValues = $ipropValues->getValues();
+    $arResult['SEO_VALUES'] = $seoValues;
+}
+
 
 $canonicalUrl = $APPLICATION->GetCurPage(false);
 $arResult['CANONICAL_SECTION_URL'] = $canonicalUrl;

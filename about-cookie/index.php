@@ -1,6 +1,19 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Уведомление об использовании файлов cookie");
+
+$APPLICATION->IncludeComponent(
+        "bitrix:main.include",
+        "",
+        Array(
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "inc",
+                "EDIT_TEMPLATE" => "",
+                "PATH" => "/include/canonical.php",
+                "FOLDER" => basename(__DIR__),
+        )
+);
+
 ?>
 <p 
 ><b>

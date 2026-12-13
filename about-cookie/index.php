@@ -10,7 +10,7 @@ $APPLICATION->IncludeComponent(
                 "AREA_FILE_SUFFIX" => "inc",
                 "EDIT_TEMPLATE" => "",
                 "PATH" => "/include/canonical.php",
-                "FOLDER" => $_SERVER['HTTP_REFERER'],
+                "URL" => $_SERVER['HTTP_REFERER'],
         )
 );
 

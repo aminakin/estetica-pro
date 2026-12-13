@@ -11,7 +11,7 @@ $APPLICATION->IncludeComponent(
                 "AREA_FILE_SUFFIX" => "inc",
                 "EDIT_TEMPLATE" => "",
                 "PATH" => "/include/canonical.php",
-                "FOLDER" => basename(__DIR__),
+                "FOLDER" => $_SERVER['HTTP_REFERER'],
         )
 );
 

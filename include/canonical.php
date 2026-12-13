@@ -1,7 +1,12 @@
 <?php
 
-$protocol = (\Bitrix\Main\Context::getCurrent()->getRequest()->isHttps() ? 'https' : 'http') . '://';
-$host = $_SERVER['HTTP_HOST'];
-$canonicalUrl = $protocol . $host . '/' . $arParams['FOLDER'] . '/';
+/**
+ * @var $arParams;
+ */
 
-$APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
+$url = $arParams['URL'];
+
+// Удаляем GET-параметры (?...) и якоря (#...), затем приводим к одному слешу в конце
+$cleanUrl = rtrim(preg_replace('/[?#].*/', '', $url), '/') . '/';
+
+$APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($cleanUrl) . '" />', true);

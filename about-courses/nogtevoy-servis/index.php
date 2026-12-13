@@ -15,6 +15,8 @@ $APPLICATION->IncludeComponent(
     )
 );
 
+debug($_SERVER);
+
 ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news.list", 

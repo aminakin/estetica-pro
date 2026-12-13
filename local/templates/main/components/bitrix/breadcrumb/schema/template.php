@@ -11,8 +11,6 @@ if (empty($arResult)) {
     return '';
 }
 
-debug($arResult);
-
 $items = [];
 
 foreach ($arResult as $key => $item) {

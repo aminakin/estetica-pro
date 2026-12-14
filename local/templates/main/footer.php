@@ -396,6 +396,12 @@ $APPLICATION->IncludeComponent(
     } else {
         $APPLICATION->AddHeadString('<meta property="og:url" content="https://' . $_SERVER['HTTP_HOST'] . htmlspecialcharsbx(rtrim(preg_replace('/[?#].*/', '', $_SERVER['REQUEST_URI']), '/') . '/') . '">', true);
     }
+
+    if ($GLOBALS['ogImage']) {
+        $APPLICATION->AddHeadString('<meta property="og:image" content="' . $GLOBALS['ogImage']['src'] . '">', true);
+        $APPLICATION->AddHeadString('<meta property="og:image:width" content="' . $GLOBALS['ogImage']['width'] . '">', true);
+        $APPLICATION->AddHeadString('<meta property="og:image:height" content="' . $GLOBALS['ogImage']['height'] . '">', true);
+    }
 ?>
 </body>
 

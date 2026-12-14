@@ -69,6 +69,6 @@ if (!empty($arResult['CANONICAL_SECTION_URL'])) {
     // Берем базовый URL раздела
     $canonicalUrl = $protocol . $host . $arResult['CANONICAL_SECTION_URL'];
 
-    // Добавляем тег в <head> страницы
-    $APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
+    // Добавляем ссылку в глобальную переменную. Тэг добавиться в футере шаблона
+    $GLOBALS['canonicalUrl'] = htmlspecialcharsbx($canonicalUrl);
 }

@@ -7,7 +7,7 @@ $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/scrollpage.js');
 
 $protocol = (\Bitrix\Main\Context::getCurrent()->getRequest()->isHttps() ? 'https' : 'http') . '://';
 $host = $_SERVER['HTTP_HOST'];
-$APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($protocol . $host) . '" />', true);
+$GLOBALS['canonicalUrl'] = htmlspecialcharsbx($protocol . $host);
 
 ?>
 <?$GLOBALS['sliderFilter']=['!PROPERTY_SLIDER'=>false, '>=PROPERTY_DATE_END_SALE'=>ConvertDateTime(date('d.m.Y'), "YYYY-MM-DD")." 00:00:00"]?>

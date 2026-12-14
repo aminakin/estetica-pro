@@ -1,7 +1,11 @@
 <?php
 
 $GLOBALS['canonicalUrl'];
-$GLOBALS['ogImage'];
+$GLOBALS['ogImage'] = [
+    'src' => 'https://' . $_SERVER['HTTP_HOST'] . '/opengraph.jpg',
+    'width' => '1200',
+    'height' => '630'
+];
 
 class classBuildSCG
 {

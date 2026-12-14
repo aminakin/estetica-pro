@@ -150,19 +150,6 @@ if (!empty($arResult['ITEMS'])) {
         'url' => 'https://' . $_SERVER['HTTP_HOST'] . $canonicalUrl,
         'numberOfItems' => count($arResult['ITEMS']),
         'image' => $arResult['DETAIL_PICTURE']['SRC'] ? 'https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SRC'] : '',
-        'offers' => [
-            '@type' => 'Offer',
-            'url' => $arResult['CANONICAL_PAGE_URL'],
-            'priceCurrency' => 'RUB',
-            'price' => $arResult['MIN_PRICE']['VALUE'],
-            'availability' => 'https://schema.org/InStock',
-            'seller' => [
-                '@type' => 'Organization',
-                '@id' => 'https://www.estetica-pro.ru/#organization',
-                'name' => 'Эстетика-PRO',
-                'url' => 'https://www.estetica-pro.ru/'
-            ]
-        ]
     ];
 
     if ($arResult['PRODUCT']['AVAILABLE'] != 'Y') {

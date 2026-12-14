@@ -32,7 +32,13 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
     <link rel="manifest" href="<?= SITE_TEMPLATE_PATH; ?>/favicon/manifest.json">
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Эстетика-PRO">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="<?= $APPLICATION->GetProperty("title"); ?>">
     <meta property="og:description" content="<?= $APPLICATION->GetProperty("description"); ?>" />
+    <meta name="twitter:card" content="summary_large_image">
 
     <?
 

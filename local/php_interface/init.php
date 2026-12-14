@@ -1,5 +1,8 @@
 <?php
 
+$GLOBALS['canonicalUrl'] = '';
+$GLOBALS['ogImage'] = '';
+
 class classBuildSCG
 {
   public static function buildSVG(string $svg_name, string $base = 'local/templates/main/images/svg/')

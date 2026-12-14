@@ -303,7 +303,7 @@ if ($arResult["SHOW_SMS_FIELD"] == true) {
                 <?}?>
                 <div class="row UF_PERSONAL_AGREE">
                     <div class="profile-field__personal-agree">
-                        <input id="personal-agree" name="UF_PERSONAL_AGREE" type="checkbox" />
+                        <input required id="personal-agree" name="UF_PERSONAL_AGREE" type="checkbox" />
                         <label for="personal-agree" class="terms-line"><?= GetMessage("REGISTER_PERSONAL_AGREE") ?></label>
                     </div>
                 </div>

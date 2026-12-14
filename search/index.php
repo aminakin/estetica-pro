@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-
 $APPLICATION->SetTitle("Поиск");
+$APPLICATION->AddHeadString('<meta name="robots" content="noindex, follow">');
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:catalog.search",
 	"cat_search",

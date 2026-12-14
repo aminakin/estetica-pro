@@ -2,6 +2,7 @@
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "Профессиональные материалы для маникюра и наращивания ресниц. Известные и востребованные бренды по официальным ценам производителей. Отправляем в любой город РФ. Быстрая онлайн-оплата заказа на сайте.");
 $APPLICATION->SetTitle("Мой аккаунт");
+$APPLICATION->AddHeadString('<meta name="robots" content="noindex, follow">');
 ?>
 <?
 global $USER;

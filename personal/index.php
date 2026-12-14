@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Личный кабинет");
-
+$APPLICATION->AddHeadString('<meta name="robots" content="noindex, follow">');
 ?>
 
 <?LocalRedirect("/personal/profile/");?>

@@ -1,6 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Подписка на рассылки");
+$APPLICATION->AddHeadString('<meta name="robots" content="noindex, follow">');
 ?>
 <?
 global $USER;

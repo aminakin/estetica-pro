@@ -178,11 +178,6 @@ if (!empty($arResult)) {
         'sku' => $arResult['ID'],
         'gtin' => $arResult['PROPERTIES']['CML2_BAR_CODE']['VALUE'],
         'image' => $arResult['DETAIL_PICTURE']['SRC'] ? 'https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SRC'] : '',
-        'category' => '',
-        'brand' => [
-            '@type' => 'Brand',
-            'name' => $arResult['PROPERTIES']['MANUFACTURER']['VALUE'],
-        ],
         'offers' => [
             '@type' => 'Offer',
             'url' => $arResult['CANONICAL_PAGE_URL'],
@@ -198,7 +193,7 @@ if (!empty($arResult)) {
         ]
     ];
 
-    if ((int)$arResult['PRODUCT']['QUANTITY'] < 1) {
+    if ($arResult['PRODUCT']['AVAILABLE'] != 'Y') {
         $data['offers']['availability'] = 'https://schema.org/OutOfStock';
     }
 

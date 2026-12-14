@@ -84,3 +84,7 @@ if (!empty($arResult['CANONICAL_SECTION_URL'])) {
     // Добавляем тег в <head> страницы
     $APPLICATION->AddHeadString('<link rel="canonical" href="' . htmlspecialcharsbx($canonicalUrl) . '" />', true);
 }
+
+if (!empty($arResult['SCHEMA'])) {
+    SchemaOrg::getInstance()->addData($arResult['SCHEMA']);
+}

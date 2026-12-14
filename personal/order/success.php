@@ -1,6 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Заказ оплачен");
+$APPLICATION->AddHeadString('<meta name="robots" content="noindex, follow">');
+$APPLICATION->SetTitle("Р—Р°РєР°Р· РѕС„РѕСЂРјР»РµРЅ");
 ?>
 
 <?php

@@ -129,15 +129,77 @@ if ($arParams['SEO_VALUES']) {
     $arResult['SEO_VALUES'] = $seoValues;
 }
 
-
+global $APPLICATION;
 $canonicalUrl = $APPLICATION->GetCurPage(false);
 $arResult['CANONICAL_SECTION_URL'] = $canonicalUrl;
+
+if (!empty($arResult['ITEMS'])) {
+
+    $sectionTitle = $arResult['SEO_VALUES']['SECTION_PAGE_TITLE'];
+    if (empty($sectionTitle)) {
+        $sectionTitle = $arResult['NAME'];
+    }
+    if (empty($sectionTitle)) {
+        $sectionTitle = $arResult['IPROPERTY_VALUES']['SECTION_PAGE_TITLE'];
+    }
+
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => $sectionTitle,
+        'url' => 'https://' . $_SERVER['HTTP_HOST'] . $canonicalUrl,
+        'numberOfItems' => count($arResult['ITEMS']),
+        'image' => $arResult['DETAIL_PICTURE']['SRC'] ? 'https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SRC'] : '',
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => $arResult['CANONICAL_PAGE_URL'],
+            'priceCurrency' => 'RUB',
+            'price' => $arResult['MIN_PRICE']['VALUE'],
+            'availability' => 'https://schema.org/InStock',
+            'seller' => [
+                '@type' => 'Organization',
+                '@id' => 'https://www.estetica-pro.ru/#organization',
+                'name' => 'Эстетика-PRO',
+                'url' => 'https://www.estetica-pro.ru/'
+            ]
+        ]
+    ];
+
+    if ($arResult['PRODUCT']['AVAILABLE'] != 'Y') {
+        $data['offers']['availability'] = 'https://schema.org/OutOfStock';
+    }
+
+    foreach ($arResult['ITEMS'] as $schemaKey => $schemaItem) {
+        $listItem = [
+            '@type' => 'ListItem',
+            'position' => $schemaKey + 1,
+            'item' => [
+                '@type' => 'Product',
+                'name' => $schemaItem['NAME'],
+                'url' => 'https://' . $_SERVER['HTTP_HOST'] . $schemaItem['DETAIL_PAGE_URL'],
+                'image' => $schemaItem['PREVIEW_PICTURE']['SRC'] ? 'https://' . $_SERVER['HTTP_HOST'] . $schemaItem['PREVIEW_PICTURE']['SRC'] : '',
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => 'https://' . $_SERVER['HTTP_HOST'] . $schemaItem['DETAIL_PAGE_URL'],
+                    'priceCurrency' => 'RUB',
+                    'price' => $schemaItem['MIN_PRICE']['VALUE'],
+                    'availability' => $schemaItem['PRODUCT']['AVAILABLE'] == 'Y' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                ]
+            ],
+        ];
+
+        $data['itemListElement'][] = $listItem;
+    }
+
+    $arResult['SCHEMA'] = $data;
+}
 
 $component = $this->__component;
 if (is_object($component)) {
     // Сохраняем ключи, чтобы они были доступны в component_epilog.php даже при отдаче из кеша
     $component->SetResultCacheKeys([
         'SEO_VALUES',
-        'CANONICAL_SECTION_URL'
+        'CANONICAL_SECTION_URL',
+        'SCHEMA'
     ]);
 }

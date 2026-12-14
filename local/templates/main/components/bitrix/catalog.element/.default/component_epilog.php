@@ -145,3 +145,8 @@ foreach($arFavorites as $k => $favoriteItem):?>
       }
     </script>
 <?endforeach;?>
+
+<?php
+if (!empty($arResult['SCHEMA'])) {
+    SchemaOrg::getInstance()->addData($arResult['SCHEMA']);
+}

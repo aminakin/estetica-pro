@@ -4,6 +4,7 @@
 \Bitrix\Main\Loader::includeModule('iblock');
 
 /**
+ * @var $arResult
  * @var CBitrixComponentTemplate $this
  * @var CatalogElementComponent $component
  */
@@ -31,8 +32,8 @@ do {
             }
 
             $arResult['TRUE_NAV_CHAIN'][]  = $arSectionPath["ID"];
+            $arResult['SECTIONS_NAME'][] = $arSectionPath["NAME"];
         }
-        //$arResult['TRUE_NAV_CHAIN'][]  = $ar_group["ID"];
     }
 
     $arResult['NO_DANATE'] = false;
@@ -166,3 +167,52 @@ do {
     }
     
 } while (false);
+
+if (!empty($arResult)) {
+
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $arResult['NAME'],
+        'url' => $arResult['CANONICAL_PAGE_URL'],
+        'sku' => $arResult['ID'],
+        'gtin' => $arResult['PROPERTIES']['CML2_BAR_CODE']['VALUE'],
+        'image' => $arResult['DETAIL_PICTURE']['SRC'] ? 'https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SRC'] : '',
+        'category' => '',
+        'brand' => [
+            '@type' => 'Brand',
+            'name' => $arResult['PROPERTIES']['MANUFACTURER']['VALUE'],
+        ],
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => $arResult['CANONICAL_PAGE_URL'],
+            'priceCurrency' => 'RUB',
+            'price' => $arResult['MIN_PRICE']['VALUE'],
+            'availability' => 'https://schema.org/InStock',
+            'seller' => [
+                '@type' => 'Organization',
+                '@id' => 'https://www.estetica-pro.ru/#organization',
+                'name' => 'Эстетика-PRO',
+                'url' => 'https://www.estetica-pro.ru/'
+            ]
+        ]
+    ];
+
+    if ((int)$arResult['PRODUCT']['QUANTITY'] < 1) {
+        $data['offers']['availability'] = 'https://schema.org/OutOfStock';
+    }
+
+    if ($arResult['SECTIONS_NAME']) {
+        $data['category'] = implode('/', $arResult['SECTIONS_NAME']);
+    }
+
+    $desc = html_entity_decode(strip_tags($arResult['DETAIL_TEXT']), ENT_QUOTES, 'UTF-8');
+    $desc = trim(preg_replace('/\s+/u', ' ', $desc));
+    if ($desc !== '') {
+        $data['description'] = $desc;
+    }
+
+    $arResult['SCHEMA'] = $data;
+}
+
+$this->getComponent()->setResultCacheKeys(['SCHEMA']);

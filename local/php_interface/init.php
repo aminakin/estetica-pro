@@ -1,7 +1,7 @@
 <?php
 
-$GLOBALS['canonicalUrl'] = '';
-$GLOBALS['ogImage'] = '';
+$GLOBALS['canonicalUrl'];
+$GLOBALS['ogImage'];
 
 class classBuildSCG
 {

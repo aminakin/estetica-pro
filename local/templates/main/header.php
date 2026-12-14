@@ -36,7 +36,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Эстетика-PRO">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:title" content="<?= $APPLICATION->GetProperty("title"); ?>">
+    <meta property="og:title" content="<?= $APPLICATION->GetTitle(); ?>">
     <meta property="og:description" content="<?= $APPLICATION->GetProperty("description"); ?>" />
     <meta name="twitter:card" content="summary_large_image">
 

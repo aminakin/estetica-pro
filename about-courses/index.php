@@ -11,10 +11,9 @@ $APPLICATION->IncludeComponent(
                 "AREA_FILE_SUFFIX" => "inc",
                 "EDIT_TEMPLATE" => "",
                 "PATH" => "/include/canonical.php",
-                "URL" => $_SERVER['HTTP_REFERER'],
+                "URL" => $_SERVER['REQUEST_URI'],
         )
 );
-
 ?>
 <div class="courses-page">
 <?$APPLICATION->IncludeComponent(

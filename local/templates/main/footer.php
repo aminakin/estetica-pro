@@ -387,7 +387,16 @@ $APPLICATION->IncludeComponent(
         ],
         false
 );?>
+<?php $APPLICATION->AddHeadString('<meta property="og:title" content="' . $APPLICATION->GetTitle('title') . '">', true); ?>
 
+<?php
+    if ($GLOBALS['canonicalUrl']) {
+        $APPLICATION->AddHeadString('<link rel="canonical" href="' . $GLOBALS['canonicalUrl'] . '" />', true);
+        $APPLICATION->AddHeadString('<meta property="og:url" content="' . $GLOBALS['canonicalUrl'] . '">', true);
+    } else {
+        $APPLICATION->AddHeadString('<meta property="og:url" content="https://' . $_SERVER['HTTP_HOST'] . htmlspecialcharsbx(rtrim(preg_replace('/[?#].*/', '', $_SERVER['REQUEST_URI']), '/') . '/') . '">', true);
+    }
+?>
 </body>
 
 </html>

@@ -377,6 +377,17 @@
         ),
         false
 ); ?>
+
+<?php
+$APPLICATION->IncludeComponent(
+        "bitrix:schema.org",
+        "",
+        [
+
+        ],
+        false
+);?>
+
 </body>
 
 </html>

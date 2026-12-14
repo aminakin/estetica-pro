@@ -14,9 +14,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
     <title><? $APPLICATION->ShowTitle(); ?></title>
     <? $APPLICATION->ShowHead(); ?>
     <meta name="yandex-verification" content="96fc0bb06a46bd08" />
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <!--  block iphone autozoom because of small font -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="apple-touch-icon" sizes="57x57" href="<?= SITE_TEMPLATE_PATH; ?>/favicon/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="<?= SITE_TEMPLATE_PATH; ?>/favicon/apple-icon-60x60.png">
@@ -160,7 +158,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
             <header>
                 <div class="header-wrap">
                     <div class="header-desktop">
-                        <div class="header-top" style="display: none;">
+                        <?php /* <div class="header-top" style="display: none;">
                             <div class="header-row">
                                 <? $APPLICATION->IncludeComponent(
                                     "bitrix:menu",
@@ -184,7 +182,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
                                     <? $APPLICATION->IncludeFile('/include/phone.php'); ?>
                                 </div>
                             </div>
-                        </div>
+                        </div> */ ?>
                         <div class="header-middle">
                             <div class="header-row">
                                 <div class="header-row-content">
